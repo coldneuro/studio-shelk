@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ШЁЛК — студия красоты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6EF; --cream:#F4EADD; --ink:#211C16; --muted:#7A7065;
+    --gold:#B68A3E; --gold2:#E7CD93; --line:#EADFCD; --rose:#EBD0C8; --dark:#231F19;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:'Cormorant Garamond',serif;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px;}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{font-size:13px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;cursor:pointer;border:none;transition:.2s;}
+  .btn-gold{background:linear-gradient(135deg,#C9A24B,#E7CD93);color:#2A2113;box-shadow:0 10px 28px -10px rgba(182,138,62,.7);}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory);}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,239,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;height:84px;}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;letter-spacing:6px;}
+  .logo b{color:var(--gold);}
+  .menu{display:flex;gap:34px;margin-left:54px;font-size:15px;font-weight:600;color:#4A433B;}
+  .menu a:hover{color:var(--gold);}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:22px;}
+  .nav-phone{font-weight:700;font-size:16px;}
+  .nav-phone span{display:block;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:80px 0 96px;}
+  .hero h1{font-size:72px;line-height:1.04;font-weight:600;letter-spacing:-1px;margin:20px 0 26px;}
+  .hero h1 i{font-style:italic;color:var(--gold);}
+  .hero p.lead{font-size:20px;color:#4A433B;max-width:520px;margin-bottom:34px;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+  .trust{display:flex;gap:38px;margin-top:46px;}
+  .trust .t .n{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1;}
+  .trust .t .l{font-size:14px;color:var(--muted);margin-top:4px;}
+  .trust .t .n em{font-style:normal;color:var(--gold);}
+  .hero-visual{position:relative;height:560px;border-radius:24px;background:
+      radial-gradient(120% 90% at 80% 10%, #F6DCC9 0%, transparent 55%),
+      radial-gradient(120% 120% at 10% 90%, #EAD7B4 0%, transparent 55%),
+      linear-gradient(150deg,#2A2620,#4A3E2C);
+    box-shadow:0 50px 90px -40px rgba(60,45,20,.55);overflow:hidden;}
+  .hero-visual .ring{position:absolute;inset:34px;border:1px solid rgba(231,205,147,.45);border-radius:18px;}
+  .hero-visual .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:340px;font-weight:600;color:rgba(231,205,147,.16);}
+  .floatcard{position:absolute;background:rgba(251,246,239,.96);border-radius:16px;padding:16px 20px;box-shadow:0 24px 50px -20px rgba(40,30,10,.5);}
+  .fc1{top:42px;left:42px;display:flex;align-items:center;gap:13px;}
+  .fc1 .star{color:var(--gold);font-size:20px;letter-spacing:1px;}
+  .fc1 .big{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1;}
+  .fc1 small{color:var(--muted);font-size:12px;}
+  .fc2{bottom:42px;right:42px;left:42px;display:flex;align-items:center;gap:14px;}
+  .fc2 .dot{width:11px;height:11px;border-radius:50%;background:#43B07A;box-shadow:0 0 0 4px rgba(67,176,122,.18);}
+  .fc2 .txt b{font-weight:700;}
+  .fc2 .txt small{display:block;color:var(--muted);font-size:12.5px;}
+  .fc2 .go{margin-left:auto;font-weight:700;color:var(--gold);font-size:14px;}
+
+  section{padding:96px 0;}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 56px;}
+  .sec-head h2{font-size:50px;font-weight:600;letter-spacing:-.5px;margin-top:12px;}
+  .sec-head p{color:var(--muted);font-size:18px;margin-top:14px;}
+
+  /* services */
+  .services{background:linear-gradient(180deg,#fff,#FAF3E9);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .scard{background:var(--ivory);border:1px solid var(--line);border-radius:20px;padding:34px 30px;transition:.25s;position:relative;overflow:hidden;}
+  .scard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(80,60,20,.45);border-color:var(--gold2);}
+  .scard .ic{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#F4E6CC,#E7CD93);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:22px;}
+  .scard h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;}
+  .scard p{color:var(--muted);font-size:15.5px;margin:8px 0 20px;min-height:48px;}
+  .scard .price{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:16px;}
+  .scard .price b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);}
+  .scard .price span{font-size:13px;color:var(--muted);}
+
+  /* advantages */
+  .adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+  .adv{text-align:center;}
+  .adv .ic{width:70px;height:70px;border-radius:50%;margin:0 auto 18px;border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:30px;background:#fff;}
+  .adv h4{font-size:18px;font-weight:700;margin-bottom:6px;}
+  .adv p{font-size:14.5px;color:var(--muted);}
+
+  /* masters */
+  .masters{background:var(--dark);color:#F0E8DA;}
+  .masters .sec-head h2{color:#fff;}
+  .masters .sec-head .eyebrow{color:var(--gold2);}
+  .masters .sec-head p{color:#B9AE9C;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .mcard{background:#2C271F;border:1px solid #3A332A;border-radius:20px;padding:30px 24px;text-align:center;}
+  .mcard .ava{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;color:#2A2113;}
+  .mcard h4{font-size:21px;font-weight:700;}
+  .mcard .role{color:var(--gold2);font-size:14px;font-weight:600;margin:4px 0 10px;letter-spacing:.5px;}
+  .mcard .exp{font-size:13.5px;color:#A99E8C;}
+
+  /* gallery */
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:18px;}
+  .gtile{border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#fff;}
+  .gtile span{position:relative;z-index:2;font-weight:700;font-size:18px;letter-spacing:.3px;}
+  .gtile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,14,6,.6));z-index:1;}
+  .gtile.tall{grid-row:span 2;}
+  .g1{background:linear-gradient(135deg,#C9A24B,#7E5E26);}
+  .g2{background:linear-gradient(135deg,#E7C8BD,#B07F73);}
+  .g3{background:linear-gradient(135deg,#3A3329,#6E5E40);}
+  .g4{background:linear-gradient(135deg,#D9BE8E,#A07D43);}
+  .g5{background:linear-gradient(135deg,#E3D2BC,#9C8463);}
+  .g6{background:linear-gradient(135deg,#B89B6A,#5E4A2A);}
+
+  /* testimonials */
+  .tg{background:linear-gradient(180deg,#FAF3E9,#fff);border-top:1px solid var(--line);}
+  .grid3.rev{align-items:start;}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 20px 50px -38px rgba(80,60,20,.4);}
+  .tcard .stars{color:var(--gold);font-size:18px;letter-spacing:2px;margin-bottom:16px;}
+  .tcard q{font-family:'Cormorant Garamond',serif;font-size:23px;font-style:italic;line-height:1.45;display:block;color:#332C22;}
+  .tcard .who{display:flex;align-items:center;gap:13px;margin-top:22px;}
+  .tcard .who .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#E7CD93,#C9A24B);display:flex;align-items:center;justify-content:center;font-weight:700;color:#2A2113;}
+  .tcard .who b{font-size:15.5px;}
+  .tcard .who small{display:block;color:var(--muted);font-size:13px;}
+
+  /* contact */
+  .contact{background:var(--dark);color:#F0E8DA;}
+  .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact .eyebrow{color:var(--gold2);}
+  .contact h2{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:600;margin:12px 0 18px;color:#fff;}
+  .contact .ci{display:flex;gap:14px;margin:18px 0;align-items:flex-start;}
+  .contact .ci .ic{font-size:22px;width:30px;}
+  .contact .ci b{display:block;font-size:16px;}
+  .contact .ci span{color:#B9AE9C;font-size:14.5px;}
+  .msgs{display:flex;gap:12px;margin-top:26px;}
+  .msgs a{display:flex;align-items:center;gap:9px;background:#2C271F;border:1px solid #3A332A;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14.5px;}
+  .msgs a:hover{border-color:var(--gold2);}
+  .form{background:#2C271F;border:1px solid #3A332A;border-radius:24px;padding:36px;}
+  .form h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:6px;}
+  .form .hint{color:#A99E8C;font-size:14px;margin-bottom:24px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;color:#B9AE9C;margin-bottom:7px;font-weight:600;}
+  .field input,.field select{width:100%;background:#211D17;border:1px solid #3F382D;border-radius:11px;padding:14px 16px;color:#F0E8DA;font-size:15px;font-family:inherit;}
+  .field input::placeholder{color:#7A7065;}
+  .form .btn-gold{width:100%;justify-content:center;margin-top:6px;}
+  .form .agree{font-size:12px;color:#8A8071;margin-top:14px;text-align:center;}
+
+  /* footer */
+  footer{background:#1A1712;color:#9A9081;padding:54px 0 36px;}
+  .f-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+  footer .logo{color:#F0E8DA;margin-bottom:12px;}
+  footer .fcol h5{color:#D8CDB9;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+  footer .fcol a{display:block;margin-bottom:9px;font-size:14.5px;}
+  footer .fcol a:hover{color:var(--gold2);}
+  .f-bottom{border-top:1px solid #2C271F;margin-top:40px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:760px){
+    .wrap{padding:0 20px;}
+    .menu,.nav-phone span{display:none;}
+    .nav{height:68px;}
+    .logo{font-size:24px;letter-spacing:4px;}
+    .nav-right{gap:12px;}
+    .btn{padding:12px 20px;font-size:14px;}
+    .hero-grid{grid-template-columns:1fr;gap:36px;padding:46px 0 56px;}
+    .hero h1{font-size:42px;}
+    .hero p.lead{font-size:17px;}
+    .trust{gap:24px;flex-wrap:wrap;}
+    .trust .t .n{font-size:32px;}
+    .hero-visual{height:380px;}
+    .hero-visual .mono{font-size:220px;}
+    .floatcard{padding:12px 14px;}
+    section{padding:58px 0;}
+    .sec-head{margin-bottom:36px;}
+    .sec-head h2,.contact h2{font-size:34px;}
+    .sec-head p{font-size:16px;}
+    .grid3,.grid4,.adv-grid,.gal-grid,.c-grid{grid-template-columns:1fr;}
+    .adv-grid{gap:30px;}
+    .gal-grid{grid-auto-rows:180px;}
+    .gtile.tall{grid-row:span 1;}
+    .c-grid{gap:34px;}
+    .form{padding:26px;}
+    .hero h1 br{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Ш<b>Ё</b>ЛК</div>
+    <nav class="menu">
+      <a href="#services">Услуги и цены</a>
+      <a href="#masters">Мастера</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-phone"><span>Ежедневно 9:00–21:00</span>+7 (812) 240‑18‑70</div>
+      <a href="#contact" class="btn btn-gold">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">Студия красоты • Санкт-Петербург</div>
+      <h1 class="serif">Красота, в которую<br><i>влюбляешься</i> с первого визита</h1>
+      <p class="lead">Парикмахерский зал, ногтевая студия, косметология и SPA — под одной крышей. Премиальный уход, мастера с опытом 8+ лет и атмосфера, в которой хочется задержаться.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-gold">Записаться онлайн →</a>
+        <a href="#services" class="btn btn-ghost">Услуги и цены</a>
+      </div>
+      <div class="trust">
+        <div class="t"><div class="n"><em>4.9</em>★</div><div class="l">1 200+ отзывов</div></div>
+        <div class="t"><div class="n">8 лет</div><div class="l">безупречной работы</div></div>
+        <div class="t"><div class="n">14</div><div class="l">мастеров в команде</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mono serif">Ш</div>
+      <div class="ring"></div>
+      <div class="floatcard fc1">
+        <div class="star">★★★★★</div>
+        <div><div class="big serif">4.9</div><small>средняя оценка</small></div>
+      </div>
+      <div class="floatcard fc2">
+        <span class="dot"></span>
+        <div class="txt"><b>Свободно сегодня</b><small>ближайшее окно — 14:30</small></div>
+        <span class="go">Записаться →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Услуги и цены</div>
+      <h2 class="serif">Полный уход за собой</h2>
+      <p>Шесть направлений и более 60 процедур — от экспресс-маникюра до авторских SPA-ритуалов. Честные цены без скрытых доплат.</p>
+    </div>
+    <div class="grid3">
+      <div class="scard"><div class="ic">✂️</div><h3 class="serif">Парикмахерский зал</h3><p>Стрижки, сложное окрашивание, кератин и уходовые программы для любого типа волос.</p><div class="price"><b>от 1 500 ₽</b><span>стрижка · окрашивание от 3 900 ₽</span></div></div>
+      <div class="scard"><div class="ic">💅</div><h3 class="serif">Ногтевая студия</h3><p>Маникюр и педикюр, укрепление, наращивание и дизайн любой сложности.</p><div class="price"><b>от 1 200 ₽</b><span>маникюр с покрытием</span></div></div>
+      <div class="scard"><div class="ic">✨</div><h3 class="serif">Косметология</h3><p>Чистки, пилинги, массаж лица и индивидуальные уходовые программы.</p><div class="price"><b>от 2 500 ₽</b><span>уходовая процедура</span></div></div>
+      <div class="scard"><div class="ic">👁️</div><h3 class="serif">Брови и ресницы</h3><p>Оформление, окрашивание, ламинирование и наращивание ресниц.</p><div class="price"><b>от 900 ₽</b><span>коррекция и окрашивание</span></div></div>
+      <div class="scard"><div class="ic">💄</div><h3 class="serif">Макияж</h3><p>Дневной, вечерний и свадебный образ, обучение самостоятельному макияжу.</p><div class="price"><b>от 2 000 ₽</b><span>дневной макияж</span></div></div>
+      <div class="scard"><div class="ic">🌿</div><h3 class="serif">SPA-ритуалы</h3><p>Массаж, обёртывания и релакс-программы для тела в приватной зоне.</p><div class="price"><b>от 3 000 ₽</b><span>SPA-программа 60 мин</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="adv-grid">
+      <div class="adv"><div class="ic">🎓</div><h4>Сертифицированные мастера</h4><p>Каждый специалист с профильным образованием и опытом от 8 лет.</p></div>
+      <div class="adv"><div class="ic">🧴</div><h4>Премиальная косметика</h4><p>Работаем только на профессиональных марках и проверенных составах.</p></div>
+      <div class="adv"><div class="ic">🛡️</div><h4>Стерильность</h4><p>Одноразовые материалы и стерилизация инструмента после каждого гостя.</p></div>
+      <div class="adv"><div class="ic">📱</div><h4>Онлайн-запись 24/7</h4><p>Выбирайте мастера и удобное время прямо на сайте за пару касаний.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="masters" id="masters">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Наша команда</div>
+      <h2 class="serif">Мастера, которым доверяют</h2>
+      <p>Люди, ради которых возвращаются. Постоянное обучение и любовь к своему делу — в каждой детали.</p>
+    </div>
+    <div class="grid4">
+      <div class="mcard"><div class="ava" style="background:linear-gradient(135deg,#E7CD93,#C9A24B)">А</div><h4>Анна</h4><div class="role">Колорист-стилист</div><div class="exp">Опыт 12 лет · сложное окрашивание</div></div>
+      <div class="mcard"><div class="ava" style="background:linear-gradient(135deg,#EBD0C8,#C99C90)">М</div><h4>Мария</h4><div class="role">Мастер маникюра</div><div class="exp">Опыт 9 лет · дизайн и наращивание</div></div>
+      <div class="mcard"><div class="ava" style="background:linear-gradient(135deg,#D9C8A6,#A98F5E)">Е</div><h4>Елена</h4><div class="role">Косметолог-эстетист</div><div class="exp">Опыт 11 лет · уход и пилинги</div></div>
+      <div class="mcard"><div class="ava" style="background:linear-gradient(135deg,#E7CD93,#B0884A)">О</div><h4>Ольга</h4><div class="role">Бровист · лешмейкер</div><div class="exp">Опыт 8 лет · брови и ресницы</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Галерея работ</div>
+      <h2 class="serif">Результат говорит сам за себя</h2>
+      <p>Несколько работ наших мастеров. Полный лукбук — в нашем профиле и прямо в студии.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gtile g1 tall"><span>Сложное окрашивание</span></div>
+      <div class="gtile g2"><span>Вечерний макияж</span></div>
+      <div class="gtile g3"><span>Стрижка и стайлинг</span></div>
+      <div class="gtile g4"><span>Маникюр · дизайн</span></div>
+      <div class="gtile g5 tall"><span>Уход за лицом</span></div>
+      <div class="gtile g6"><span>Ламинирование бровей</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tg" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Отзывы гостей</div>
+      <h2 class="serif">Нам доверяют самое дорогое</h2>
+    </div>
+    <div class="grid3 rev">
+      <div class="tcard"><div class="stars">★★★★★</div><q>«Хожу к Анне больше двух лет. Это единственное место, где окрашивание выглядит именно так, как я хочу. Атмосфера — отдельное удовольствие.»</q><div class="who"><div class="av">Ир</div><div><b>Ирина К.</b><small>постоянный гость</small></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><q>«Записалась онлайн за минуту, без звонков. Маникюр держится три недели идеально. Чисто, аккуратно, по времени — всё как обещали.»</q><div class="who"><div class="av">Да</div><div><b>Дарья М.</b><small>первый визит</small></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><q>«Делала свадебный образ — макияж и причёску. Получилось безупречно и продержалось весь день. Спасибо команде за заботу!»</q><div class="who"><div class="av">Ан</div><div><b>Анастасия В.</b><small>свадебный образ</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap c-grid">
+    <div>
+      <div class="eyebrow">Запись и контакты</div>
+      <h2 class="serif">Запишитесь на визит</h2>
+      <p style="color:#B9AE9C;max-width:440px;">Оставьте заявку — администратор перезвонит в течение 15 минут, подберёт мастера и удобное время.</p>
+      <div class="ci"><div class="ic">📍</div><div><b>Санкт-Петербург, Большой пр. П.С., 48</b><span>2 минуты от метро «Петроградская»</span></div></div>
+      <div class="ci"><div class="ic">🕘</div><div><b>Ежедневно 9:00 – 21:00</b><span>без выходных</span></div></div>
+      <div class="ci"><div class="ic">📞</div><div><b>+7 (812) 240‑18‑70</b><span>звонок и WhatsApp</span></div></div>
+      <div class="msgs">
+        <a href="#">💬 WhatsApp</a>
+        <a href="#">✈️ Telegram</a>
+        <a href="#">📞 Позвонить</a>
+      </div>
+    </div>
+    <div class="form">
+      <h3 class="serif">Онлайн-запись</h3>
+      <div class="hint">Это займёт меньше минуты</div>
+      <div class="field"><label>Ваше имя</label><input type="text" placeholder="Как к вам обращаться"></div>
+      <div class="field"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___‑__‑__"></div>
+      <div class="field"><label>Услуга</label>
+        <select>
+          <option>Парикмахерский зал</option>
+          <option>Ногтевая студия</option>
+          <option>Косметология</option>
+          <option>Брови и ресницы</option>
+          <option>Макияж</option>
+          <option>SPA-ритуалы</option>
+        </select>
+      </div>
+      <button class="btn btn-gold">Записаться на визит</button>
+      <div class="agree">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div style="max-width:300px;">
+        <div class="logo serif">Ш<b style="color:var(--gold2)">Ё</b>ЛК</div>
+        <p style="font-size:14.5px;">Студия красоты полного цикла в самом сердце Петроградской стороны.</p>
+      </div>
+      <div class="fcol"><h5>Услуги</h5><a href="#services">Парикмахерский зал</a><a href="#services">Ногтевая студия</a><a href="#services">Косметология</a><a href="#services">SPA-ритуалы</a></div>
+      <div class="fcol"><h5>Студия</h5><a href="#masters">Мастера</a><a href="#gallery">Галерея работ</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></div>
+      <div class="fcol"><h5>Мы в сети</h5><a href="#">Telegram</a><a href="#">ВКонтакте</a><a href="#">WhatsApp</a><a href="#">Дзен</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Студия красоты «ШЁЛК». Все права защищены.</span>
+      <span>Санкт-Петербург, Большой пр. П.С., 48 · +7 (812) 240‑18‑70</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
